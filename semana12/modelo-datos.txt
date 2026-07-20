@@ -1,0 +1,30 @@
+Entidad: Causa
+
+Campos:
+- id: identificador único (UUID o entero)
+- titulo: título de la causa
+- descripcion: descripción detallada de la petición
+- fecha_creacion: fecha y hora en que se creó la causa
+- creador: nombre o seudónimo del creador (evitar datos sensibles)
+- estado: estado de la causa (abierta, cerrada, publicada)
+
+Descripción:
+La entidad "Causa" representa la petición o iniciativa que una comunidad puede crear y promover. Guarda la información necesaria para identificar y describir la causa sin almacenar datos personales sensibles.
+
+Entidad: Apoyo
+
+Campos:
+- id: identificador único del apoyo
+- causa_id: referencia al id de la causa (clave foránea)
+- nombre: nombre o seudónimo de la persona que apoya
+- fecha: fecha y hora del apoyo
+- comentario: (opcional) comentario público del apoyo
+- anonimato: booleano que indica si el apoyo es anónimo
+
+Descripción:
+La entidad "Apoyo" registra cada firma o apoyo a una causa. Se relaciona con "Causa" mediante causa_id (una causa puede tener muchos apoyos). Se recomienda permitir seudónimos o anonimato y evitar pedir información sensible.
+
+Relaciones y consideraciones:
+- Relación: Causa 1 — N Apoyo
+- Índices: indexar causa_id en Apoyo para consultas rápidas de conteo.
+- Privacidad: no almacenar cédulas, teléfonos, direcciones ni otros datos personales innecesarios.
