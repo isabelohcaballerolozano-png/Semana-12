@@ -1,0 +1,7 @@
+1. Un ciudadano crea una causa en la plataforma, completa título y descripción y envía la solicitud.
+2. El sistema guarda la causa en la base de datos con un identificador único y fecha de creación.
+3. Otros ciudadanos acceden a la lista de causas y pueden apoyar una causa con su nombre o un seudónimo.
+4. Cada apoyo se registra en la base de datos asociado a la causa y el sistema actualiza el conteo de apoyos en tiempo real.
+5. Cuando se alcanza un umbral de apoyos o el creador solicita, el sistema genera automáticamente un documento PDF con la petición formal que incluye título, descripción, número de apoyos y fecha.
+6. El PDF queda disponible para descarga y el sistema puede enviar notificaciones (por ejemplo vía n8n o Telegram) al creador y a administradores.
+7. Se guarda un registro del documento generado y su enlace para auditoría y futuras consultas.
