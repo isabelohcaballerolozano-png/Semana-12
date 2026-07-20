@@ -1,0 +1,12 @@
+Evento: nueva causa registrada
+
+Descripción de la automatización (ejemplo con n8n o Telegram):
+- Evento que activa la automatización: se crea una nueva causa en la plataforma (registro en la base de datos).
+- Acción: n8n detecta el nuevo registro y envía un mensaje vía Telegram al canal de administradores y, opcionalmente, al creador de la causa.
+- Mensaje a enviar: "📢 Nueva causa creada: <titulo>\nDescripción: <resumen>\nCreada por: <creador_o_seudonimo>\nFecha: <fecha>\nEnlace: <url_de_la_causa>"
+- Datos que no deben enviarse por seguridad: números de cédula, teléfonos, direcciones exactas, correos electrónicos sensibles, comentarios privados o cualquier dato que permita identificar o localizar a una persona.
+
+Consideraciones adicionales:
+- Si el creador marcó anonimato, sustituir el campo creador por "Anónimo" o seudónimo.
+- Limitar el tamaño del mensaje (usar resumen en lugar de la descripción completa) y evitar adjuntar documentos que contengan datos personales.
+- Guardar en los registros de auditoría que se envió la notificación (sin incluir datos sensibles en el payload del mensaje).
